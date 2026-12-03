@@ -1,0 +1,20 @@
+{
+  "category": "2026 C++ synthetic verification",
+  "test_ids": ["T06", "T12", "T13"],
+  "scene": "synthetic reference 400x300 (xorshift32 seed 2026) placed in a 960x720 frame with a known perspective transform (T06 quadrilateral)",
+  "opencv_version": "4.6.0",
+  "params": {"ratio": 0.6999999881, "ransac_reproj_threshold_px": 3, "match_gate": "> 4", "inlier_gate": "> 50"},
+  "reference_keypoints": 787,
+  "frame_keypoints": 1833,
+  "good_matches": 452,
+  "ransac_inliers": 435,
+  "status": "ACCEPTED",
+  "step_replay_matches_library_counts": true,
+  "corner_errors_px": [0.1443866775, 0.29762059, 0.0916082392, 0.2394310558],
+  "max_corner_error_px": 0.29762059,
+  "mask_iou_vs_true_quadrilateral": 0.9867174017,
+  "true_quadrilateral": [[180, 110], [760, 160], [700, 600], [220, 560]],
+  "estimated_corners": [[180.0818329, 109.8810425], [760.0330811, 159.7042236], [699.9116211, 599.9758911], [220.072052, 559.7716675]],
+  "H_reference_to_frame": [1.458777578, 0.2875630313, 180.081829, 0.1259765685, 1.895896138, 109.8810438, 6.928129352e-06, 0.0006989369558, 1],
+  "H1_step_replay": [1.458777578, 0.2875630313, 180.081829, 0.1259765685, 1.895896138, 109.8810438, 6.928129352e-06, 0.0006989369558, 1]
+}

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="17"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="1"
+	timestamp="2026-12-02T00:40:26"
+	>
+	<testcase name="dbscan_D01" classname="dbscan_D01" time="0.0442493" status="run">
+		<properties/>
+		<system-out>PASS D01  centres=[]
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D02" classname="dbscan_D02" time="0.0420137" status="run">
+		<properties/>
+		<system-out>PASS D02  centres=[] (a single point is noise)
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D03" classname="dbscan_D03" time="0.0412963" status="run">
+		<properties/>
+		<system-out>PASS D03  3 mutual neighbours with minimum_points 4 -&gt; centres=[]
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D04" classname="dbscan_D04" time="0.0420452" status="run">
+		<properties/>
+		<system-out>PASS D04  4 points (self counted) -&gt; centres=[(11,11)], expected [(11,11)]
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D05" classname="dbscan_D05" time="0.0426379" status="run">
+		<properties/>
+		<system-out>PASS D05  d=20: [], d=20 (12,16): [], d=19: [(9,0)] | double: d=20 [], d=19 [(9,0)] (expected: no cluster at d = eps)
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D06" classname="dbscan_D06" time="0.0433882" status="run">
+		<properties/>
+		<system-out>PASS D06  points=83 (noise 8) centres=[(122,149) (299,260) (421,420)] expected=[(122,149) (299,260) (421,420)]
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D07" classname="dbscan_D07" time="0.0424925" status="run">
+		<properties/>
+		<system-out>PASS D07  A first: [(95,100) (149,100)] expected [(95,100) (149,100)]; B first: [(91,100) (144,100)] expected [(91,100) (144,100)] (2 clusters in both cases; the bridge point is not a core point)
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D08" classname="dbscan_D08" time="0.0510442" status="run">
+		<properties/>
+		<system-out>PASS D08  centres=[(95,100)] expected [(95,100)] (would be [(91,100)] if the noise label were kept)
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D09" classname="dbscan_D09" time="0.0452087" status="run">
+		<properties/>
+		<system-out>PASS D09  4 identical: [(50,60)]; 3 identical: []; 3x(10,10)+(13,10): [(10,10)] (expected (10,10): 43/4 = 10.75 truncated; (11,10) if duplicates were merged)
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D10" classname="dbscan_D10" time="0.0515136" status="run">
+		<properties/>
+		<system-out>PASS D10  centres=[(1,0)] (mean is (1.5, 0.5); rounding would give (2,1))
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D11" classname="dbscan_D11" time="0.051085" status="run">
+		<properties/>
+		<system-out>PASS D11  seed 1 same; seed 2 same; seed 3 same; seed 4 same; seed 5 same; (no border point is shared between clusters in this scenario)
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D12" classname="dbscan_D12" time="0.33467" status="run">
+		<properties/>
+		<system-out>PASS D12  N=2000 clusters=25 elapsed_ms=288.191 (Debug build in Docker; timing is recorded, not a performance claim)
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D13" classname="dbscan_D13" time="0.0487323" status="run">
+		<properties/>
+		<system-out>PASS D13  34 points over 198 px -&gt; centres=[(199,300)] expected [(199,300)]
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D14" classname="dbscan_D14" time="0.0515514" status="run">
+		<properties/>
+		<system-out>PASS D14  1st=[(122,149) (299,260) (421,420)] 2nd=[(11,11)] 3rd(empty)=[] 4th=[(122,149) (299,260) (421,420)] (4th must equal 1st and a fresh object)
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D15" classname="dbscan_D15" time="0.0473415" status="run">
+		<properties/>
+		<system-out>PASS D15  float=[(122,149) (299,260) (421,420)] double=[(122,149) (299,260) (421,420)]
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_D16" classname="dbscan_D16" time="0.046744" status="run">
+		<properties/>
+		<system-out>PASS D16  cluster + 2 isolated points -&gt; centres=[(11,11)] expected [(11,11)]
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+	<testcase name="dbscan_VIZ" classname="dbscan_VIZ" time="0.0534961" status="run">
+		<properties/>
+		<system-out>PASS VIZ  points=78 centres=[(140,370) (180,184) (270,419) (330,150) (399,314)] generated=[(140,370) (180,184) (270,419) (330,150) (399,314)] image=/home/ubuntu/out/dbscan/dbscan_synthetic_bev_cpp.png
+ALL PASSED (1 run)
+</system-out>
+	</testcase>
+</testsuite>

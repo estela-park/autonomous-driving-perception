@@ -1,0 +1,121 @@
+# PERSONAL_IMPLEMENTATION
+# Author: Stella Park
+# Purpose: Variant of the ORB-SLAM3 image without easy_profiler; dependency order differs (Pangolin
+#   before OpenCV).
+# Limitation: Runs ./build.sh inside the copied ORB_SLAM3 tree; on disk that tree contains
+#   woEasy_build.sh, so the exact pairing used at the time is unconfirmed. Not rebuilt in 2026.
+# Provenance: User-confirmed (P3 Docker, dependency and build work is the author's own work).
+# 2026 portfolio annotation (not part of the 2023 source).
+FROM ubuntu:18.04
+WORKDIR /
+
+RUN rm /bin/sh && ln -s /bin/bash /bin/sh
+
+RUN apt update -y
+
+RUN apt-get update && apt-get install build-essential cmake --no-install-recommends -y
+RUN apt-get install git -y
+
+COPY ORB_SLAM3/ ./ORB_SLAM3/
+
+RUN apt install -y libeigen3-dev
+#RUN pkg-config --modversion eigen3
+
+WORKDIR /ORB_SLAM3/Thirdparty
+Run git clone https://github.com/stevenlovegrove/Pangolin.git
+RUN apt install -y libglew-dev
+RUN cd Pangolin && mkdir build
+#RUN pwd && ls
+WORKDIR Pangolin/build
+#RUN pwd && ls
+RUN cmake ../
+RUN make -j2
+RUN make install
+
+#RUN apt install libboost-dev -y
+#RUN ls /usr/local/lib: after installation still no libboost
+#RUN ls /usr/local/include: after installation still no libboost
+
+WORKDIR /
+#OPENCV
+#purge
+RUN apt purge libopencv* python-opencv
+RUN apt autoremove
+RUN apt update && apt upgrade
+#dependencies
+#RUN apt install libjpeg-dev libtiff5-dev libpng-dev -y
+#window
+RUN apt install libgtk2.0-dev -y
+#openGL
+RUN apt install mesa-utils libgl1-mesa-dri libgtkgl2.0-dev libgtkglext1-dev -y
+#src download
+#RUN apt install wget -y
+#opencv src
+RUN git clone https://github.com/opencv/opencv
+WORKDIR opencv
+RUN git checkout 3.2.0
+#RUN wget -O opencv.tar.gz https://github.com/opencv/opencv/archive/4.4.0.tar.gz
+#RUN apt install tar -y && tar -xf opencv.tar.gz
+#opencv contrib(extra modules)
+RUN cd .. && git clone https://github.com/opencv/opencv_contrib
+WORKDIR /opencv_contrib
+RUN git checkout 3.2.0
+#RUN wget -O opencv_contrib.tar.gz https://github.com/opencv/opencv_contrib/archive/4.4.0.tar.gz && tar -xf opencv_contrib.tar.gz
+RUN mkdir /opencv/build
+WORKDIR /opencv/build
+RUN cmake -DCMAKE_BUILD_TYPE=RELEASE \
+		 -DCMAKE_INSTALL_PREFIX=/usr/local \
+		 -DWITH_TBB=OFF \
+		 -DWITH_IPP=OFF \
+		 -DWITH_1394=OFF \
+		 -DBUILD_WITH_DEBUG_INFO=OFF \
+		 -DWITH_QT=OFF \
+		 -DWITH_GTK=ON \
+		 -DWITH_OPENGL=ON \
+		 -DOPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules \
+		 -DWITH_V4L=ON \
+		 -DWITH_FFMPEG=ON \
+		 -DWITH_XINE=ON \
+		 -DBUILD_NEW_PYTHON_SUPPORT=ON \
+		 -DOPENCV_GENERATE_PKGCONFIG=ON ../
+RUN make -j2
+RUN make install
+WORKDIR /
+#RUN cat /etc/ld.so.conf.d/*
+#RUN echo "/usr/local/lib" >> /etc/ld.so.conf.d/opencv.conf && ldconfig
+#RUN cat /etc/ld.so.conf.d/*
+#RUN sed -i "s|includedir_old=${prefix}/include/opencv4/opencv|includedir_old=${prefix}/include/opencv4/opencv2|g" /opencv-4.4.0/build/unix-install/opencv4.pc
+#RUN ls /usr/local/lib/pkgconfig
+#RUN cp /opencv-4.4.0/build/unix-install/opencv4.pc /usr/local/lib/pkgconfig/
+#RUN echo "PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig" >> /root/.bashrc
+#RUN export PKG_CONFIG_PATH
+#RUN source /root/.bashrc
+#verification
+RUN pkg-config --modversion opencv
+
+RUN apt install libpython2.7-dev -y
+#RUN apt install libboost-dev -y
+#DBoW2 building went well
+RUN apt install libssl-dev -y
+
+WORKDIR /ORB_SLAM3
+#boost lib install
+RUN mkdir ./Thirdparty/DBoW2/libboost
+WORKDIR Thirdparty/DBoW2/libboost
+RUN apt install wget tar -y
+RUN wget https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.bz2 \
+&& tar --bzip2 -xf boost_1_80_0.tar.bz2 && rm -rf boost_1_80_0.tar.bz2
+WORKDIR boost_1_80_0
+RUN ./bootstrap.sh
+RUN ./b2
+RUN ./b2 install
+#check path
+RUN ls /usr/local/lib
+RUN ls /usr/local/include
+#build ORB_SLAM3
+WORKDIR /ORB_SLAM3
+RUN chmod +x build.sh
+RUN ./build.sh
+
+WORKDIR /
+

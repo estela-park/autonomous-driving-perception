@@ -1,0 +1,22 @@
+# PERSONAL_IMPLEMENTATION
+# Author: Stella Park
+# Purpose: Compose service that builds the ORB-SLAM3 image and mounts the settings and data folders.
+# Limitation: No DISPLAY variable or X11 socket mount here; the X11 sharing used for the Pangolin
+#   viewer was done with docker run options (see the troubleshooting notes).
+# Provenance: User-confirmed (P3 Docker, dependency and build work is the author's own work).
+# 2026 portfolio annotation (not part of the 2023 source).
+version: '2'
+
+services:
+    
+    ubuntu1804:
+        hostname: ubuntu1804
+        container_name: ubuntu1804
+        build:
+            context: .
+            dockerfile: ../Dockerfile
+        stdin_open: true
+        tty: true
+        volumes:
+            - ./settings:/ubuntu1804
+            - ../data:/data

@@ -1,0 +1,1 @@
+{"category":"2026 synthetic adapter characterization","note":"synthetic camera->BEV homography chosen by the test; NOT the 2023 calibration","cam_quad":[[220,260],[420,260],[600,470],[40,470]],"bev_quad":[[170,40],[370,40],[370,520],[170,520]],"mH_float32_row_major":[-0.8139534593,-1.883720875,530.4650879,-3.789561349e-16,-5.488372326,1394.418579,-0,-0.00697674416,1]}

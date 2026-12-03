@@ -1,0 +1,6 @@
+profile,n_points,groups,noise_points,warmup,reps,median_ms,min_ms,max_ms,clusters_found,centres_correct
+debug,100,2,20,2,5,2.18266,2.00885,3.03983,2,1
+debug,500,11,60,2,5,37.286,31.7178,45.2308,11,1
+debug,1000,22,120,2,5,129.747,125.137,163.324,22,1
+debug,2000,45,200,2,5,442.171,431.543,700.248,45,1
+debug,4000,90,400,2,5,1866.37,1764.41,2547.04,90,1

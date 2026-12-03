@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="2"
+	failures="1"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-02T00:40:19"
+	>
+	<testcase name="subpixel_2023_block" classname="subpixel_2023_block" time="0.00923774" status="run">
+		<properties/>
+		<system-out>PASS S01 exact parabola vertex  (max=10.299999 min=30.700001)
+PASS S02 symmetric peak stays at the integer position  (max=5.000000 min=15.000000)
+PASS S03 blurred step edges within 0.1 px  (rising=60.386921 err=0.013079, falling=140.613083 err=0.013083)
+PASS S04 characterization: flat neighbourhood gives NaN  (max x=-nan)
+PASS S05 characterization: float rounding can zero the denominator  (max x=-inf)
+PASS S06 extremum at column 0 is caught before the 2023 lines run
+PASS S07 offsets from minMaxLoc extrema stay within 0.5 px  (max offset=0.500000)
+PASS S08 bias sweep over 101 edge positions: max error &lt; 0.05 px  (max error=0.017024)
+ALL PASSED
+</system-out>
+	</testcase>
+	<testcase name="stretching_2023_function" classname="stretching_2023_function" time="0.010057" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>PASS H01 narrow range is stretched to 0..255, monotonic  (gmin=100 gmax=150)
+PASS H02 0.5 % outliers are ignored  (gmin=100 gmax=150)
+PASS H03 characterization: 1 % outliers at 0 are not excluded (s &gt;= ratio)  (gmin=0 gmax=150)
+PASS H04 characterization: constant image, gmax - gmin = 0 (output recorded)  (gmin=128 gmax=128 output values: 0 )
+FAIL H05 empty image  (threw)
+PASS H06 characterization: under 100 pixels -&gt; ratio 0 -&gt; no stretching  (gmin=0 gmax=255)
+PASS H07 characterization: gmin keeps its default 0 for an all-255 image  (gmin=0 gmax=255)
+FAILURES: 1
+</system-out>
+	</testcase>
+</testsuite>

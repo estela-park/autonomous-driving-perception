@@ -1,0 +1,42 @@
+{
+  "category": "2026 run of the unchanged 2023 Python script (masking.py) on a synthetic image",
+  "test_id": "M01",
+  "input_image_size": [
+    640,
+    480
+  ],
+  "input_labels": [
+    "0 0.156250 0.166667 0.125000 0.166667",
+    "2 0.843750 0.177083 0.131250 0.175000",
+    "3 0.496875 0.739583 0.275000 0.104167",
+    "7 0.718750 0.500000 0.125000 0.166667",
+    "7 0.312500 0.458333 0.093750 0.125000"
+  ],
+  "output_labels": [
+    "0 0.156250 0.166667 0.125000 0.166667",
+    "2 0.843750 0.177083 0.131250 0.175000",
+    "3 0.496875 0.739583 0.275000 0.104167"
+  ],
+  "class_7_boxes_masked_px": [
+    [
+      420,
+      199,
+      500,
+      279
+    ],
+    [
+      170,
+      189,
+      230,
+      249
+    ]
+  ],
+  "pixels_in_class_7_boxes": 10000,
+  "pixels_changed_inside_boxes": 10000,
+  "fraction_changed_inside_boxes": 1.0,
+  "pixels_changed_outside_boxes": 0,
+  "class_7_lines_removed_from_labels": true,
+  "other_label_lines_unchanged": true,
+  "checks_passed": true,
+  "note": "a random RGB value can equal the original pixel by chance, so 'changed inside' is expected to be close to, not exactly, 100 %"
+}

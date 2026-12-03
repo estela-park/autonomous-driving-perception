@@ -1,0 +1,8 @@
+{
+  "category": "2026 C++ synthetic verification",
+  "code": "2023 histogram_stretching_mod() (lines 49-82 of the submission), compiled unchanged; calcGrayHist() replaced by a 2026 stand-in",
+  "opencv_version": "4.6.0",
+  "example": {"input": "synthetic 256x256, gradient 105..145 with 12 discs, 0.5 % outliers at 0 and 255", "gmin": 107, "gmax": 144, "printed": "gmin: 107, gmax: 144\n"},
+  "H04_constant_image": {"test_id": "H04", "input_value": 128, "gmin": 128, "gmax": 128, "output_unique_values": [0], "note": "gmax - gmin = 0; the division gives NaN in floating point and OpenCV saturates it to 0 in this build"},
+  "H05_empty_image": {"test_id": "H05", "threw_cv_exception": true, "message": "OpenCV(4.6.0) ./modules/core/src/matrix_expressions.cpp:24: error: (-5:Bad argument) Matrix operand is an empty matrix. in function 'checkOperandsExist'\n"}
+}

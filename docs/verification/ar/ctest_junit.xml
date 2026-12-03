@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="1"
+	timestamp="2026-12-02T00:39:49"
+	>
+	<testcase name="ar_core_synthetic" classname="ar_core_synthetic" time="0.807265" status="run">
+		<properties/>
+		<system-out>PASS T00 synthetic reference has descriptors  (keypoints=787)
+PASS T01 ratio test skips rows with &lt; 2 neighbours  (kept=1)
+PASS T02 ratio test rejects 0/0
+PASS T03 flat reference has no descriptors  (keypoints=0)
+PASS T04 empty frame  (EMPTY_FRAME)
+PASS T05 featureless frame  (NO_FRAME_DESCRIPTORS)
+PASS T06 known perspective accepted, corner error &lt;= 2 px  (ACCEPTED inliers=435 err=0.297621)
+PASS T07 frame without the target is rejected  (TOO_FEW_INLIERS good=16 inliers=7)
+PASS T08 four point pairs fail the &gt; 4 gate
+PASS T09 identical points are not accepted  (HOMOGRAPHY_FAILED)
+PASS T10 collinear points are not accepted  (HOMOGRAPHY_FAILED)
+PASS T11 collapsed quadrilateral is rejected
+PASS T12 mask and overlay are aligned with the target quadrilateral  (IoU=0.991777 inside_wrong=0 outside_wrong=0)
+PASS T13 end to end: overlay covers &gt;= 95 % of the target  (cover=1.000000)
+ALL PASSED
+</system-out>
+	</testcase>
+	<testcase name="cli_no_arguments" classname="cli_no_arguments" time="0.16896" status="run">
+		<properties/>
+		<system-out>usage: ar_video_player_2026 --reference &lt;image&gt; --overlay &lt;video|image&gt;
+                            (--camera &lt;index&gt; | --input &lt;video|image-sequence&gt;)
+                            [--output-dir &lt;dir&gt;] [--report &lt;csv&gt;] [--no-display]
+                            [--max-frames &lt;n&gt;]
+  --input accepts anything cv::VideoCapture opens, e.g. frames/frame_%03d.png
+  --output-dir must exist; composited frames are written as frame_00000.png, ...
+</system-out>
+	</testcase>
+	<testcase name="cli_missing_reference" classname="cli_missing_reference" time="0.180175" status="run">
+		<properties/>
+		<system-out>[ WARN:0@0.004] global ./modules/imgcodecs/src/loadsave.cpp (239) findDecoder imread_('does_not_exist.png'): can't open/read file: check file path/integrity
+cannot read reference image: does_not_exist.png
+</system-out>
+	</testcase>
+</testsuite>

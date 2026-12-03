@@ -1,0 +1,6 @@
+profile,n_points,groups,noise_points,warmup,reps,median_ms,min_ms,max_ms,clusters_found,centres_correct
+release,100,2,20,2,5,0.088308,0.085208,0.106911,2,1
+release,500,11,60,2,5,0.946091,0.933591,0.980094,11,1
+release,1000,22,120,2,5,3.31152,3.29812,3.47654,22,1
+release,2000,45,200,2,5,12.2139,12.1388,12.3511,45,1
+release,4000,90,400,2,5,46.581,46.5644,52.3633,90,1

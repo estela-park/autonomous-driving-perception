@@ -1,0 +1,40 @@
+# Build output
+build/
+cmake-build-*/
+devel/
+install/
+*.o
+*.so
+*.a
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Data, weights and media are not part of this repository
+data/
+datasets/
+nuscenes/
+*.weights
+*.pth
+*.pt
+*.onnx
+*.engine
+*.bag
+*.mp4
+*.avi
+*.jpg
+*.jpeg
+*.bmp
+
+# Local runtime output
+*.prof
+KeyFrameTrajectory.txt
+CameraTrajectory.txt

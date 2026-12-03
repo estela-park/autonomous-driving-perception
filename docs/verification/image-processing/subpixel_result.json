@@ -1,0 +1,17 @@
+{
+  "category": "2026 C++ synthetic verification",
+  "test_id": "S03",
+  "code": "2023 sub-pixel block (lines 90-111 of the submission), compiled unchanged through the 2026 wrapper",
+  "input": "synthetic 15x200 image: a step from 50 to 200 and back, blurred by a Gaussian (sigma 1.2 px) and sampled at pixel centres; then GaussianBlur sigma 1.0 and horizontal Sobel 3x3; row 7",
+  "true_rising_edge_x": 60.4,
+  "true_falling_edge_x": 140.6,
+  "pixel_level_rising_edge_x": 60,
+  "pixel_level_falling_edge_x": 141,
+  "subpixel_rising_edge_x": 60.38692093,
+  "subpixel_falling_edge_x": 140.6130829,
+  "error_rising_px": 0.01307907104,
+  "error_falling_px": 0.01308288574,
+  "samples_used": {"rising": [202.0387573, 278.6983032, 268.9243164], "falling": [-268.9242554, -278.6983032, -202.0387878]},
+  "S04_flat_neighbourhood_result_x": "NaN",
+  "S08_sweep_max_abs_error_px": 0.01702407837
+}
