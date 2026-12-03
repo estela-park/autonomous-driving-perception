@@ -6,6 +6,14 @@ Engineering portfolio from the Programmers Autonomous Driving Dev-Course (cohort
 
 This repository documents my individual implementations and contributions to team projects, supported by recovered historical evidence and separate verification in 2026. Historical code is preserved as whole files or excerpts; later AI-assisted reproductions and test harnesses are explicitly identified.
 
+<p align="center">
+  <a href="assets/demos/00_hero_traffic_light_stop_and_go_v3.mp4"><img src="assets/demos/00_hero_traffic_light_stop_and_go_v3.gif" width="640" alt="Animated banner. Left: 2023 footage of a Xycar model car stopped at a red traffic light, the light turning green, and the car driving on past it. Right: an explanatory panel with three steps, Red light, Green light and Go, highlighting the current step."></a>
+</p>
+
+*2023 team-vehicle footage, cropped and annotated in 2026. The green-light frame is briefly held for clarity; the overlay is illustrative, not telemetry, and the clip does not measure response time or demonstrate a full autonomous lap.*
+
+[Higher-quality MP4](assets/demos/00_hero_traffic_light_stop_and_go_v3.mp4) · [Driving-control details](projects/p2-object-detection-sensor-fusion/driving-control/README.md)
+
 ## Featured Engineering Work
 
 | Engineering work | My contribution |
